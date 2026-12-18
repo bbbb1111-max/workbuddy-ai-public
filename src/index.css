@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* Pure neutral charcoal hierarchy — canvas deepest, sidebar elevated, cards & popovers lifted */
+    --surface-canvas: #111112;
+    --surface-sidebar: #171718;
+    --surface-composer: #1c1c1e;
+    --surface-card: #202022;
+    --surface-card-hover: #262629;
+    --surface-popover: #222224;
+    --surface-input: #27272a;
+    --surface-selected: #28282b;
+
+    --border-hairline: rgba(255, 255, 255, 0.065);
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+
+    --text-primary: #ececec;
+    --text-secondary: #a1a1a6;
+    --text-muted: #6e6e73;
+
+    --accent-mint: #10b981;
+    --accent-mint-soft: rgba(16, 185, 129, 0.14);
+    --accent-danger: #f87171;
+    --accent-link: #60a5fa;
+
+    --shadow-popover: 0 18px 48px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.09);
+
+    --chat-font-size: 14px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+  }
+
+  .theme-light {
+    color-scheme: light;
+    --surface-canvas: #ffffff;
+    --surface-sidebar: #f5f5f6;
+    --surface-composer: #f8f8f9;
+    --surface-card: #f1f1f3;
+    --surface-card-hover: #e8e8ec;
+    --surface-popover: #ffffff;
+    --surface-input: #ededf0;
+    --surface-selected: #e5e5ea;
+
+    --border-hairline: rgba(0, 0, 0, 0.06);
+    --border-subtle: rgba(0, 0, 0, 0.09);
+    --border-strong: rgba(0, 0, 0, 0.16);
+
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    --text-muted: #8e8e93;
+
+    --shadow-popover: 0 14px 36px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.08);
+    --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.28);
+    outline-offset: 1px;
+  }
+}
+
+/* Electron frameless drag regions */
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Ultra-thin quiet native scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 134, 0.14);
+  border-radius: 999px;
+}
+
+*:hover::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 134, 0.28);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 134, 0.48);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gentle animations — transform & opacity only */
+@keyframes buddyFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-buddy-float {
+  animation: buddyFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-popover-in {
+  animation: popoverIn 160ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-buddy-float,
+  .animate-popover-in,
+  .animate-modal-in {
+    animation: none;
+  }
+}
+
+/* Chat prose typography controlled by user font-size slider */
+.wb-prose {
+  font-size: var(--chat-font-size);
+  line-height: 1.75;
+  color: var(--text-primary);
+  text-wrap: pretty;
+}
+
+.wb-prose h1,
+.wb-prose h2,
+.wb-prose h3 {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.45em;
+  text-wrap: balance;
+}
+
+.wb-prose h3 {
+  font-size: 1.07em;
+}
+
+.wb-prose p {
+  margin: 0.5em 0;
+}
+
+.wb-prose ul,
+.wb-prose ol {
+  margin: 0.5em 0;
+  padding-left: 1.35em;
+}
+
+.wb-prose li {
+  margin: 0.35em 0;
+}
+
+.wb-prose blockquote {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 12px;
+  color: var(--text-secondary);
+  margin: 0.65em 0;
+}
+
+.wb-prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.wb-prose a {
+  color: var(--accent-link);
+  text-decoration: none;
+}
+
+.wb-prose a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Custom stepped range slider for Settings font size */
+.wb-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wb-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.wb-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ececec;
+  border: 2px solid #202022;
+  margin-top: -6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 140ms ease;
+}
+
+.wb-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}

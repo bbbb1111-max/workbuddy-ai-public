@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-electron/
+release/
+
+# Local environment & runtime artifacts
+.env
+.env.local
+*.db
+*.db-wal
+*.db-shm
+*.db.tmp
+*.log
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

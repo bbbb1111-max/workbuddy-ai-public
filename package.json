@@ -1,0 +1,87 @@
+{
+  "name": "workbuddy-ai",
+  "version": "1.0.0",
+  "description": "WorkBuddy - 桌面端 AI Agent 深度思考工作台",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"tsc -p tsconfig.node.json && node dist-electron/server/standalone.js\" \"vite\"",
+    "dev:electron": "node scripts/dev-electron.cjs",
+    "watch:electron": "tsc -p tsconfig.node.json --watch --preserveWatchOutput",
+    "server": "tsc -p tsconfig.node.json && node dist-electron/server/standalone.js",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.node.json",
+    "build": "vite build && tsc -p tsconfig.node.json",
+    "start": "npm run build && node scripts/launch-electron.cjs",
+    "dist:win": "npm run build && npx --yes electron-builder --win",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "npm run build:electron && node --test tests/backend.e2e.mjs",
+    "check": "npm run typecheck && npm run build && node --test tests/backend.e2e.mjs"
+  },
+  "build": {
+    "appId": "com.workbuddy.desktop",
+    "productName": "WorkBuddy",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.png",
+      "build/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "md",
+        "name": "Markdown Document",
+        "role": "Viewer"
+      },
+      {
+        "ext": "txt",
+        "name": "Plain Text Document",
+        "role": "Viewer"
+      },
+      {
+        "ext": "json",
+        "name": "JSON Data File",
+        "role": "Viewer"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "@types/sql.js": "^1.16.1",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.2",
+    "electron": "^36.3.1",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "wait-on": "^8.0.3"
+  }
+}
